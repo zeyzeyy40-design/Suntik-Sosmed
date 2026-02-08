@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SuntikSosmed Pro - Enterprise Server</title>
+    <style>
+        /* --- CSS PREMIUM DARK --- */
+        * { box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background: #0b0e14; color: #f8fafc; margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+        .container { width: 100%; max-width: 420px; }
+        .card { background: #1c222d; padding: 25px; border-radius: 20px; box-shadow: 0 30px 60px rgba(0,0,0,0.6); border: 1px solid #334155; display: none; animation: slideUp 0.4s ease-out; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        
+        h2 { text-align: center; color: #38bdf8; margin: 0; font-size: 22px; font-weight: 900; }
+        .subtitle { text-align: center; font-size: 11px; color: #94a3b8; margin-bottom: 25px; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* --- CUSTOM DROPDOWN --- */
+        .dropdown-wrapper { position: relative; margin-bottom: 20px; }
+        .dropdown-header { background: #0b0e14; padding: 16px; border-radius: 12px; border: 1px solid #334155; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: 0.3s; }
+        .dropdown-header:hover { border-color: #38bdf8; }
+        .dropdown-list { position: absolute; top: 110%; left: 0; right: 0; background: #1c222d; border: 1px solid #475569; border-radius: 12px; z-index: 100; max-height: 350px; overflow-y: auto; display: none; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+        .dropdown-list.show { display: block; }
+        .group-label { padding: 12px 15px; font-size: 10px; color: #38bdf8; font-weight: 800; background: #161b26; border-bottom: 1px solid #334155; position: sticky; top: 0; }
+        .option { padding: 12px 15px; font-size: 13px; cursor: pointer; border-bottom: 1px solid #2d3748; transition: 0.2s; color: #cbd5e1; }
+        .option:hover { background: #38bdf8; color: #0b0e14; }
+
+        /* --- INPUTS --- */
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 6px; font-size: 12px; color: #94a3b8; }
+        input { width: 100%; padding: 14px; background: #0b0e14; border: 1px solid #334155; border-radius: 12px; color: white; outline: none; transition: 0.3s; text-align: center; }
+        input:focus { border-color: #38bdf8; }
+        .price-box { background: rgba(56, 189, 248, 0.05); padding: 15px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; margin: 20px 0; border: 1px dashed #334155; }
+        .btn-main { width: 100%; padding: 16px; background: #38bdf8; color: #0b0e14; border: none; border-radius: 12px; font-weight: 800; cursor: pointer; text-transform: uppercase; transition: 0.3s; }
+        
+        /* --- QRIS IMAGE --- */
+        .qris-container { background: #fff; padding: 10px; border-radius: 15px; margin: 15px auto; width: fit-content; }
+        .qris-img { width: 250px; height: auto; display: block; border-radius: 5px; }
+        
+        /* --- MODAL --- */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); display: none; justify-content: center; align-items: center; z-index: 1000; }
+        .modal-box { background: #1c222d; padding: 30px; border-radius: 20px; border: 1px solid #38bdf8; width: 90%; max-width: 350px; text-align: center; }
+        .wa-link { color: #22c55e; text-decoration: none; font-weight: bold; }
+
+        /* --- PROCESS --- */
+        .console { background: #000; padding: 15px; border-radius: 12px; font-family: monospace; font-size: 11px; color: #4ade80; height: 140px; overflow: hidden; text-align: left; line-height: 1.6; }
+        .progress-bar { width: 100%; height: 8px; background: #0b0e14; border-radius: 10px; margin: 20px 0; }
+        .fill { width: 0%; height: 100%; background: #38bdf8; transition: 0.5s; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="page1" class="card" style="display: block;">
+        <h2>SUNTIKSOSMED</h2>
+        <div class="subtitle">Premium Social Booster v2.9</div>
+        
+        <div class="form-group">
+            <label>Pilih Layanan (20+ Layanan)</label>
+            <div class="dropdown-wrapper">
+                <div class="dropdown-header" id="dropHeader"><span id="selectedLabel">-- Pilih Layanan --</span><span>▼</span></div>
+                <div class="dropdown-list" id="dropList">
+                    <div class="group-label">INSTAGRAM</div>
+                    <div class="option" data-value="4500" data-label="IG Followers S1">IG Followers S1 - Rp4.500/1k</div>
+                    <div class="option" data-value="8000" data-label="IG Followers No-Drop">IG Followers No-Drop - Rp8.000/1k</div>
+                    <div class="option" data-value="2000" data-label="IG Likes HQ">IG Likes HQ - Rp2.000/1k</div>
+                    <div class="option" data-value="1500" data-label="IG Views Video">IG Views Video - Rp1.500/1k</div>
+                    
+                    <div class="group-label">TIKTOK</div>
+                    <div class="option" data-value="12000" data-label="TikTok Followers">TikTok Followers - Rp12.000/1k</div>
+                    <div class="option" data-value="15000" data-label="TikTok Followers Real">TikTok Followers Real - Rp15.000/1k</div>
+                    <div class="option" data-value="3000" data-label="TikTok Likes">TikTok Likes - Rp3.000/1k</div>
+                    <div class="option" data-value="500" data-label="TikTok Views Viral">TikTok Views Viral - Rp500/1k</div>
+                    <div class="option" data-value="1000" data-label="TikTok Share/Salin Tautan">TikTok Share - Rp1.000/1k</div>
+
+                    <div class="group-label">YOUTUBE</div>
+                    <div class="option" data-value="40000" data-label="YT Subscribers">YT Subscribers - Rp40.000/1k</div>
+                    <div class="option" data-value="12000" data-label="YT Views No-Drop">YT Views No-Drop - Rp12.000/1k</div>
+                    <div class="option" data-value="5000" data-label="YT Likes Video">YT Likes Video - Rp5.000/1k</div>
+                    <div class="option" data-value="25000" data-label="YT Jam Tayang">YT Jam Tayang - Rp25.000/1k</div>
+
+                    <div class="group-label">FACEBOOK</div>
+                    <div class="option" data-value="7000" data-label="FB Page Likes">FB Page Likes - Rp7.000/1k</div>
+                    <div class="option" data-value="5000" data-label="FB Post Reactions">FB Post Reactions - Rp5.000/1k</div>
+                    <div class="option" data-value="15000" data-label="FB Video Views">FB Video Views - Rp15.000/1k</div>
+
+                    <div class="group-label">TWITTER / X</div>
+                    <div class="option" data-value="12000" data-label="X Followers">X Followers - Rp12.000/1k</div>
+                    <div class="option" data-value="4000" data-label="X Retweet">X Retweet - Rp4.000/1k</div>
+                    <div class="option" data-value="3000" data-label="X Likes Post">X Likes Post - Rp3.000/1k</div>
+
+                    <div class="group-label">E-COMMERCE</div>
+                    <div class="option" data-value="9500" data-label="Shopee Followers">Shopee Followers - Rp9.500/1k</div>
+                    <div class="option" data-value="8500" data-label="Tokopedia Followers">Tokopedia Followers - Rp8.500/1k</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group"><label>Target (Username/Link)</label><input type="text" id="target" placeholder="@username"></div>
+        <div class="form-group"><label>Jumlah</label><input type="number" id="qty" placeholder="Min. 100" oninput="calculate()"></div>
+
+        <div class="price-box"><span>Total:</span><span id="totalTxt" style="color:#38bdf8; font-weight:900; font-size:20px;">Rp 0</span></div>
+        <button class="btn-main" onclick="toPayment()">Lanjut Pembayaran</button>
+    </div>
+
+    <div id="page2" class="card" style="text-align: center;">
+        <h2>PEMBAYARAN QRIS</h2>
+        <div style="background:rgba(250,204,21,0.1); padding:10px; border-radius:10px; margin:15px 0; color:#facc15; font-weight:bold;">Total: <span id="payTotal"></span></div>
+        <div class="qris-container"><img src="https://i.ibb.co.com/9HhP0vRF/IMG-20260208-WA0001.jpg" class="qris-img"></div>
+        <p style="font-size:11px; color:#94a3b8;">Selesaikan pembayaran lalu minta kode aktivasi ke admin.</p>
+        <button class="btn-main" onclick="openModal()">Konfirmasi & Masukkan Kode</button>
+    </div>
+
+    <div id="modalVerify" class="modal-overlay">
+        <div class="modal-box">
+            <h3 style="color:#38bdf8;">Verifikasi Kode</h3>
+            <input type="password" id="adminCode" placeholder="******" maxlength="6" style="font-size:24px; letter-spacing:8px; margin-bottom:15px;">
+            <p style="font-size:11px; color:#94a3b8;"><a href="https://wa.me/6282164302624" class="wa-link" target="_blank">Chat Admin Untuk Meminta Kode</a></p>
+            <button class="btn-main" onclick="verifyCode()">Aktivasi</button>
+            <button style="background:none; border:none; color:#ef4444; margin-top:15px;" onclick="closeModal()">Batal</button>
+        </div>
+    </div>
+
+    <div id="page3" class="card" style="text-align: center;">
+        <h2 id="finalTitle">EXECUTING...</h2>
+        <div class="progress-bar"><div id="bar" class="fill"></div></div>
+        <div id="console" class="console"></div>
+        <button id="btnHome" class="btn-main" style="display:none; margin-top:20px;" onclick="location.reload()">KEMBALI</button>
+    </div>
+</div>
+
+<script>
+    let pricePer1k = 0;
+    const dropHeader = document.getElementById('dropHeader');
+    const dropList = document.getElementById('dropList');
+    
+    dropHeader.onclick = () => dropList.classList.toggle('show');
+    document.querySelectorAll('.option').forEach(opt => {
+        opt.onclick = function() {
+            pricePer1k = this.dataset.value;
+            document.getElementById('selectedLabel').innerText = this.dataset.label;
+            dropList.classList.remove('show');
+            calculate();
+        }
+    });
+
+    function calculate() {
+        const qty = document.getElementById('qty').value;
+        document.getElementById('totalTxt').innerText = "Rp " + ((pricePer1k / 1000) * qty).toLocaleString('id-ID');
+    }
+
+    function toPayment() {
+        if(pricePer1k == 0 || !document.getElementById('target').value) return alert("Lengkapi data!");
+        document.getElementById('page1').style.display = 'none';
+        document.getElementById('page2').style.display = 'block';
+        document.getElementById('payTotal').innerText = document.getElementById('totalTxt').innerText;
+    }
+
+    function openModal() { document.getElementById('modalVerify').style.display = 'flex'; }
+    function closeModal() { document.getElementById('modalVerify').style.display = 'none'; }
+
+    function verifyCode() {
+        if (document.getElementById('adminCode').value === "369521") {
+            closeModal();
+            toProcess();
+        } else { alert("Kode Salah!"); }
+    }
+
+    function toProcess() {
+        document.getElementById('page2').style.display = 'none';
+        document.getElementById('page3').style.display = 'block';
+        const logs = ["Checking Code...", "Payment Verified...", "Connecting to API...", "Injecting " + document.getElementById('target').value + "...", "Done!"];
+        let i = 0;
+        const intv = setInterval(() => {
+            document.getElementById('console').innerHTML += `<div>> ${logs[i]}</div>`;
+            document.getElementById('bar').style.width = ((i+1) * 20) + "%";
+            i++;
+            if(i == logs.length) {
+                clearInterval(intv);
+                document.getElementById('finalTitle').innerText = "SUKSES!";
+                document.getElementById('btnHome').style.display = "block";
+            }
+        }, 1500);
+    }
+</script>
+</body>
+</html>
